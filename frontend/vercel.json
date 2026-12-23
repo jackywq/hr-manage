@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR-BACKEND-DOMAIN/api/:path*"
+      "destination": "https://hr-manage-backend.vercel.app/api/:path*"
     },
     {
       "source": "/((?!api/|.*\\..*).*)",

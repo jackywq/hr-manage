@@ -135,6 +135,13 @@ curl http://localhost:8099/persons
 - 演示账号来自 `src/main/resources/data/accounts.json`（随代码入库，不受 `data/` 清理影响）
 - 登录令牌仅存内存，后端重启后需重新登录
 
+### Vercel Serverless 接口（Node 版）
+
+- `api/[...path].js` + `lib/hr-api.js` 使用 Node.js 实现了与 Spring Boot 相同的 `/api/**` 契约（登录、员工、部门、统计），供 Vercel 部署下的 `public/index.html` 与前端代理调用；早期示例 `/api/persons` 仍由 `api/persons.js` 提供
+- Vercel 函数无法写本地文件，员工 / 部门数据保存在函数实例内存中（冷启动后恢复为种子数据）
+- 登录令牌改为 HMAC 签名无状态令牌，可用环境变量 `APP_AUTH_SECRET`（签名密钥）、`APP_AUTH_TOKEN_TTL_MINUTES`（有效期分钟，默认 720）配置
+- 本地联调可不依赖 Vercel CLI，直接部署到 Vercel 后在 `/api/auth/login` 验证登录
+
 ## 主要代码位置
 
 - 启动类：[DemoApplication.java](file:///Users/wangquan/Downloads/java-spring-demo/src/main/java/com/example/demo/DemoApplication.java)

@@ -86,7 +86,9 @@ hr-manage/
     ├── overview.md          # 能力概览
     ├── 后端数据设计说明.md    # 数据模型与设计说明
     ├── public/index.html    # 早期人员总览静态演示页（:8099/ 可直接访问，使用同一套演示账号登录）
-    ├── api/persons.js       # Vercel Serverless 演示接口
+    ├── api/[...path].js     # Vercel Serverless：完整 HR 接口（登录 / 员工 / 部门 / 统计）
+    ├── api/persons.js       # Vercel Serverless 演示接口（早期人员列表）
+    ├── lib/hr-api.js        # Serverless 版 HR 业务逻辑（与 Spring Boot 同契约）
     └── src/main/
         ├── java/com/example/demo/
         │   ├── DemoApplication.java

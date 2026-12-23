@@ -4,6 +4,7 @@ build/
 .vscode/
 data/
 api/
+lib/
 *.log
 .git/
 .gitignore
