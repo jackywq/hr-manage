@@ -63,6 +63,8 @@ hr-manage/
 ├── .gitattributes           # 统一文本换行规则与二进制标记
 ├── .gitignore               # 全栈项目忽略规则
 ├── start.sh                 # 一键启动脚本（同时启动前后端，Ctrl+C 同时停止）
+├── stop.sh                  # 停止脚本（结束 start.sh 及前后端进程）
+├── restart.sh               # 重启脚本（先停止再启动，支持透传 start.sh 参数）
 ├── README.md                # 项目总览（本文件）
 ├── frontend/                # 前端（React + Umi）
 │   ├── .umirc.ts            # 路由、dev proxy、mfsu 配置
@@ -210,6 +212,8 @@ server {
 | 位置 | 命令 | 说明 |
 |---|---|---|
 | 根目录 | `./start.sh` | 一键启动前后端（Ctrl+C 同时停止） |
+| 根目录 | `./stop.sh` | 停止前后端服务（含仍在运行的 start.sh） |
+| 根目录 | `./restart.sh` | 重启前后端（可加 `--reset` / `--install`，等价于 stop + start） |
 | `frontend/` | `npm run dev` | 启动开发服务器（默认 8000，含 `/api` 代理） |
 | `frontend/` | `npm run build` | 生产构建，输出 `dist/` |
 | `frontend/` | `npm run preview` | 本地预览构建产物 |
