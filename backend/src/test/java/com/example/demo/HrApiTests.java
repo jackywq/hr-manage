@@ -1,0 +1,204 @@
+package com.example.demo;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+class HrApiTests {
+
+    private static final Path DATA_DIR = createTempDir();
+
+    private static Path createTempDir() {
+        try {
+            return Files.createTempDirectory("hr-api-test-");
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    @DynamicPropertySource
+    static void registerProperties(DynamicPropertyRegistry registry) {
+        registry.add("app.data-file", () -> DATA_DIR.resolve("employees.json").toString());
+        registry.add("app.department-file", () -> DATA_DIR.resolve("departments.json").toString());
+    }
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    @Order(1)
+    void shouldReturnEmployeeListWithStats() throws Exception {
+        mockMvc.perform(get("/api/employees"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data.total").value(40))
+                .andExpect(jsonPath("$.data.stats.avgAge").value(31.1))
+                .andExpect(jsonPath("$.data.stats.activeCount").value(40))
+                .andExpect(jsonPath("$.data.stats.resignedCount").value(0))
+                .andExpect(jsonPath("$.data.stats.departments.length()").value(8));
+    }
+
+    @Test
+    @Order(2)
+    void shouldRejectInvalidEmployeeRequest() throws Exception {
+        mockMvc.perform(post("/api/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"","department":"技术研发部","position":"工程师","age":28,
+                                 "email":"invalid@example.com","hireDate":"2024-01-01"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value(400));
+
+        mockMvc.perform(post("/api/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"测试员","department":"不存在部门","position":"工程师","age":28,
+                                 "email":"new@example.com","hireDate":"2024-01-01"}
+                                """))
+                .andExpect(status().isBadRequest());
+
+        mockMvc.perform(post("/api/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"测试员","department":"技术研发部","position":"工程师","age":28,
+                                 "email":"zhangwei@example.com","hireDate":"2024-01-01"}
+                                """))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value(409));
+    }
+
+    @Test
+    @Order(3)
+    void shouldCompleteEmployeeLifecycle() throws Exception {
+        // 入职登记
+        String createBody = """
+                {"name":"测试员工","department":"技术研发部","position":"后端工程师","age":28,
+                 "email":"test.hr@example.com","phone":"13800138000","hireDate":"2024-06-01"}
+                """;
+        mockMvc.perform(post("/api/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(createBody))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.id").value(41))
+                .andExpect(jsonPath("$.data.status").value("在职"))
+                .andExpect(jsonPath("$.data.leaveDate").value(""));
+
+        // 详情
+        mockMvc.perform(get("/api/employees/41"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.name").value("测试员工"))
+                .andExpect(jsonPath("$.data.phone").value("13800138000"));
+
+        // 编辑（调岗）
+        String updateBody = """
+                {"name":"测试员工","department":"产品部","position":"高级产品经理","age":29,
+                 "email":"test.hr@example.com","phone":"13800138000","hireDate":"2024-06-01","status":"在职"}
+                """;
+        mockMvc.perform(put("/api/employees/41")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(updateBody))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.department").value("产品部"))
+                .andExpect(jsonPath("$.data.position").value("高级产品经理"));
+
+        // 离职
+        mockMvc.perform(patch("/api/employees/41/status")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"status":"离职","leaveDate":"2025-03-31"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("离职"))
+                .andExpect(jsonPath("$.data.leaveDate").value("2025-03-31"));
+
+        // 按离职状态筛选
+        mockMvc.perform(get("/api/employees").param("status", "离职"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(1))
+                .andExpect(jsonPath("$.data.list[0].id").value(41))
+                .andExpect(jsonPath("$.data.stats.resignedCount").value(1));
+
+        // 复职
+        mockMvc.perform(patch("/api/employees/41/status")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"status":"在职"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("在职"))
+                .andExpect(jsonPath("$.data.leaveDate").value(""));
+
+        // 删除档案
+        mockMvc.perform(delete("/api/employees/41"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.deletedId").value(41));
+
+        mockMvc.perform(get("/api/employees/41"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value(404));
+    }
+
+    @Test
+    @Order(4)
+    void shouldManageDepartmentsAndOverview() throws Exception {
+        mockMvc.perform(get("/api/stats"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(40))
+                .andExpect(jsonPath("$.data.active").value(40))
+                .andExpect(jsonPath("$.data.resigned").value(0))
+                .andExpect(jsonPath("$.data.departmentCounts.技术研发部").value(13));
+
+        // 新增部门
+        mockMvc.perform(post("/api/departments")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"法务部"}
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.name").value("法务部"));
+
+        mockMvc.perform(get("/api/departments"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.departments.length()").value(9))
+                .andExpect(jsonPath("$.data.details.length()").value(9));
+
+        // 有员工的部门不允许删除
+        mockMvc.perform(delete("/api/departments/{name}", "技术研发部"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value(400));
+
+        // 空部门可以删除
+        mockMvc.perform(delete("/api/departments/{name}", "法务部"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.deleted").value("法务部"));
+
+        mockMvc.perform(get("/api/departments"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.departments.length()").value(8));
+    }
+}

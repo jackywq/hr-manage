@@ -1,0 +1,182 @@
+:root {
+  --bg: #f4f2ec;
+  --surface: #fffefa;
+  --surface-soft: #f9f7f2;
+  --ink: #17241f;
+  --ink-soft: #35443d;
+  --muted: #6d756f;
+  --muted-light: #9aa19c;
+  --line: #e8e3d7;
+  --line-strong: #dcd5c6;
+  --brand: #1f5c47;
+  --brand-deep: #143d31;
+  --brand-soft: #e5f0ea;
+  --accent: #e0784b;
+  --accent-deep: #b85a32;
+  --accent-soft: #fbebe1;
+  --gold: #d5a640;
+  --gold-soft: #fbf3df;
+  --danger: #c24b3a;
+  --danger-soft: #faeae6;
+  --blue: #4c6fa8;
+  --blue-soft: #e9eef8;
+  --shadow-card: 0 1px 2px rgba(23, 36, 31, 0.03), 0 14px 34px -26px rgba(23, 36, 31, 0.3);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  --font-serif: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', STSong, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 12% -8%, rgba(224, 120, 75, 0.09), transparent 34%),
+    radial-gradient(circle at 96% 8%, rgba(31, 92, 71, 0.08), transparent 30%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(224, 120, 75, 0.24);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d3ccbd transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #d3ccbd;
+  border-radius: 8px;
+}
+
+/* ── Ant Design 细节统一 ─────────────────────────────── */
+
+.ant-btn {
+  box-shadow: none;
+}
+
+.ant-btn-primary {
+  box-shadow: 0 10px 22px -12px rgba(31, 92, 71, 0.65);
+}
+
+.ant-btn-primary:not(:disabled):not(.ant-btn-disabled):hover {
+  background: #17493a;
+}
+
+.ant-modal .ant-modal-content {
+  padding: 24px;
+}
+
+.ant-modal .ant-modal-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ant-drawer .ant-drawer-header {
+  border-bottom-color: var(--line);
+  padding: 20px 24px;
+}
+
+.ant-drawer .ant-drawer-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ant-drawer .ant-drawer-body {
+  padding: 24px;
+}
+
+.ant-form-item .ant-form-item-label > label {
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.ant-select-dropdown,
+.ant-picker-dropdown,
+.ant-dropdown {
+  border-radius: 14px;
+}
+
+.ant-message .ant-message-notice-content {
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -18px rgba(23, 36, 31, 0.35);
+}
+
+.ant-popover .ant-popover-inner {
+  border-radius: 14px;
+}
+
+/* 隐藏输入框的数字箭头 */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

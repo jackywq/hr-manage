@@ -1,0 +1,586 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 260px;
+  padding: 36px 40px;
+  border-radius: 26px;
+  overflow: hidden;
+  color: #f8f3e8;
+  background: #173a30;
+  background-image: radial-gradient(circle at 78% 18%, rgba(224, 120, 75, 0.38), transparent 34%),
+    radial-gradient(circle at 6% 96%, rgba(213, 166, 64, 0.22), transparent 34%),
+    linear-gradient(118deg, #1a4337 0%, #14352c 58%, #122d26 100%);
+  box-shadow: 0 26px 48px -30px rgba(16, 42, 34, 0.75);
+}
+
+.heroTexture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(100deg, transparent 10%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(248, 243, 232, 0.66);
+}
+
+.heroEyebrow svg {
+  color: #efb27d;
+}
+
+.heroTitle {
+  margin: 0 0 12px;
+  font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', STSong, serif;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: #fbf7ee;
+}
+
+.heroDesc {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(248, 243, 232, 0.74);
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heroPrimary,
+.heroGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.heroPrimary {
+  border: 1px solid #e0784b;
+  background: #e0784b;
+  color: #fffaf3;
+  box-shadow: 0 12px 24px -14px rgba(224, 120, 75, 0.9);
+}
+
+.heroPrimary:hover {
+  background: #ea875c;
+  border-color: #ea875c;
+  transform: translateY(-1px);
+}
+
+.heroGhost {
+  border: 1px solid rgba(248, 243, 232, 0.24);
+  background: rgba(248, 243, 232, 0.06);
+  color: #f8f3e8;
+}
+
+.heroGhost:hover {
+  background: rgba(248, 243, 232, 0.13);
+  border-color: rgba(248, 243, 232, 0.4);
+  transform: translateY(-1px);
+}
+
+.heroVisual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 250px;
+  padding: 0 18px;
+}
+
+.heroRingLarge,
+.heroRingSmall {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 243, 232, 0.16);
+  pointer-events: none;
+}
+
+.heroRingLarge {
+  width: 244px;
+  height: 244px;
+  right: 6px;
+}
+
+.heroRingSmall {
+  width: 176px;
+  height: 176px;
+  right: 40px;
+  border-color: rgba(224, 120, 75, 0.32);
+}
+
+.heroFigureWrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.heroFigureLabel {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(248, 243, 232, 0.55);
+}
+
+.heroFigure {
+  font-family: 'Songti SC', 'Noto Serif SC', STSong, serif;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fbf7ee;
+  text-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+}
+
+.heroAvatars {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.heroAvatar {
+  display: inline-flex;
+  margin-left: -8px;
+  border-radius: 50%;
+  border: 2px solid #173a30;
+  background: #173a30;
+}
+
+.heroAvatar:first-child {
+  margin-left: 0;
+}
+
+.heroAvatarMore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 10px;
+  margin-left: -8px;
+  border-radius: 999px;
+  border: 2px solid #173a30;
+  background: rgba(248, 243, 232, 0.14);
+  color: #f8f3e8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ── 指标卡 ─────────────────────────────────────── */
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.statCard {
+  padding: 22px 22px 20px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -26px rgba(23, 36, 31, 0.4);
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.statLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: #727a74;
+}
+
+.statIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.iconBrand {
+  background: #e6f0ea;
+  color: #1f5c47;
+}
+
+.iconGreen {
+  background: #e4f2ea;
+  color: #2a7f59;
+}
+
+.iconAccent {
+  background: #fbebe1;
+  color: #c26238;
+}
+
+.iconGold {
+  background: #fbf2dc;
+  color: #a77b1f;
+}
+
+.statValue {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: 'Songti SC', 'Noto Serif SC', STSong, serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #17241f;
+}
+
+.statValue em {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 500;
+  color: #8b928c;
+}
+
+.statFoot {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #858c86;
+  line-height: 1.5;
+}
+
+.statProgressRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 13px;
+  font-size: 12px;
+  color: #6f7d76;
+  white-space: nowrap;
+}
+
+.statProgress {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: #eaf0eb;
+  overflow: hidden;
+}
+
+.statProgress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2b7d5c, #6bb68f);
+  transition: width 0.5s ease;
+}
+
+/* ── 面板 ───────────────────────────────────────── */
+
+.insightGrid,
+.lowerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  padding: 24px 26px 26px;
+  min-width: 0;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #1f5c47;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.textLink:hover {
+  color: #b85a32;
+  gap: 7px;
+}
+
+.statusBody {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.statusLegend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #faf8f2;
+  border: 1px solid #efeadf;
+}
+
+.legendDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: 0 0 9px;
+}
+
+.legendItem > div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.legendLabel {
+  font-size: 12px;
+  color: #7a817b;
+}
+
+.legendItem strong {
+  font-family: 'Songti SC', STSong, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e2d27;
+}
+
+.legendItem strong em {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8b928c;
+  margin-left: 3px;
+}
+
+.legendPercent {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3f4d46;
+}
+
+.legendNote {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8a918b;
+}
+
+.hireList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hireItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px dashed #ebe5d9;
+}
+
+.hireItem:first-child {
+  padding-top: 4px;
+}
+
+.hireItem:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hireInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.hireNameRow {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.hireNameRow strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d2b25;
+}
+
+.hirePosition {
+  font-size: 12px;
+  color: #7c847d;
+}
+
+.hireMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.hireTenure {
+  font-size: 11px;
+  color: #9aa19c;
+}
+
+.hireDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #7b837d;
+  white-space: nowrap;
+}
+
+.chartNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #faf6ee;
+  border: 1px solid #efe8da;
+}
+
+.noteAccent {
+  width: 3px;
+  align-self: stretch;
+  border-radius: 999px;
+  background: #e0784b;
+  flex: 0 0 3px;
+}
+
+.chartNote p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #6c756f;
+}
+
+.chartNote strong {
+  color: #2c3b34;
+  font-weight: 600;
+}
+
+.panelEmpty {
+  padding: 36px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #969d97;
+}
+
+@media (max-width: 1240px) {
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .insightGrid,
+  .lowerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding: 28px 24px;
+    flex-direction: column;
+  }
+
+  .heroVisual {
+    display: none;
+  }
+
+  .statusBody {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .statusBody > div:first-child {
+    align-self: center;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .statGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .panel {
+    padding: 20px 18px 22px;
+  }
+
+  .hireItem {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hireDate {
+    width: 100%;
+    padding-left: 56px;
+  }
+
+  .statValue {
+    font-size: 34px;
+  }
+}

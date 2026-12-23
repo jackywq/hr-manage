@@ -1,0 +1,119 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: pageIn 0.45s ease both;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #b9653f;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.title {
+  margin: 0;
+  font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', STSong, serif;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #17241f;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6d756f;
+  max-width: 640px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fffefa;
+  border: 1px solid #e8e3d7;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(23, 36, 31, 0.03), 0 12px 32px -24px rgba(23, 36, 31, 0.25);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: 'Songti SC', 'Noto Serif SC', STSong, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1b2a24;
+}
+
+.sectionDesc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #7a817b;
+}
+
+.primaryButton {
+  background: #1f5c47 !important;
+  border-color: #1f5c47 !important;
+  box-shadow: 0 10px 22px -12px rgba(31, 92, 71, 0.65) !important;
+}
+
+.primaryButton:hover {
+  background: #17493a !important;
+  border-color: #17493a !important;
+}
+
+.ghostButton {
+  background: #fffefa !important;
+  border-color: #e3ddcf !important;
+  color: #2b3a33 !important;
+}
+
+.ghostButton:hover {
+  border-color: #1f5c47 !important;
+  color: #1f5c47 !important;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}

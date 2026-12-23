@@ -1,0 +1,440 @@
+.shell {
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 256px;
+  z-index: 30;
+  background: #16362d;
+  background-image: radial-gradient(circle at 8% 4%, rgba(224, 120, 75, 0.2), transparent 32%),
+    radial-gradient(circle at 100% 96%, rgba(213, 166, 64, 0.12), transparent 36%),
+    linear-gradient(180deg, #173a30 0%, #122d25 100%);
+  color: #eef3ef;
+  overflow: hidden;
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 60%);
+}
+
+.sidebarInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px 18px 20px;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 8px 26px;
+}
+
+.brandMark {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+.brandMark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brandName {
+  font-family: 'Songti SC', 'Noto Serif SC', STSong, serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fbf7ee;
+  line-height: 1.15;
+}
+
+.brandSub {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: rgba(238, 243, 239, 0.48);
+  font-weight: 600;
+}
+
+.navLabel {
+  padding: 0 12px 10px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(238, 243, 239, 0.4);
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  color: rgba(238, 243, 239, 0.74);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.navItem:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.navItemActive {
+  background: #f8f3e8;
+  color: #173a30;
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.65);
+}
+
+.navItemActive:hover {
+  background: #f8f3e8;
+  color: #173a30;
+}
+
+.navIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: inherit;
+}
+
+.navItemActive .navIcon {
+  background: #1f5c47;
+  color: #f8f3e8;
+}
+
+.navText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.navName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navDesc {
+  font-size: 11px;
+  opacity: 0.62;
+  margin-top: 2px;
+}
+
+.navArrow {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.navItemActive .navArrow {
+  opacity: 0.6;
+  transform: translateX(0);
+}
+
+.sidebarSpacer {
+  flex: 1;
+  min-height: 24px;
+}
+
+.pulseCard {
+  border-radius: 18px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(4px);
+}
+
+.pulseTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(238, 243, 239, 0.56);
+  margin-bottom: 12px;
+}
+
+.pulseNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(238, 243, 239, 0.68);
+}
+
+.pulseNumbers strong {
+  font-family: 'Songti SC', STSong, serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fbf7ee;
+  margin-right: 2px;
+  line-height: 1;
+}
+
+.pulseNumbers i {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 4px;
+  align-self: center;
+}
+
+.pulseBar {
+  margin-top: 14px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.pulseBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e0784b, #efb46f);
+  transition: width 0.5s ease;
+}
+
+.pulseHint {
+  margin-top: 9px;
+  font-size: 11px;
+  color: rgba(238, 243, 239, 0.52);
+}
+
+.sidebarFoot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 16px 6px 0;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: rgba(238, 243, 239, 0.36);
+}
+
+.footDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6fbf94;
+  box-shadow: 0 0 0 3px rgba(111, 191, 148, 0.18);
+}
+
+.main {
+  margin-left: 256px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+  padding: 0 36px;
+  background: rgba(244, 242, 236, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(232, 227, 215, 0.8);
+}
+
+.topbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #8d948e;
+  white-space: nowrap;
+}
+
+.crumbRoot {
+  color: #8d948e;
+}
+
+.crumbCurrent {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dateChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 254, 250, 0.72);
+  color: #56615b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.userChip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 254, 250, 0.82);
+}
+
+.userAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1f5c47;
+  color: #f8f3e8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.userMeta strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.userMeta small {
+  font-size: 10px;
+  color: #8d948e;
+  margin-top: 2px;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 30px 36px 48px;
+}
+
+@media (max-width: 1100px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 24px;
+  }
+
+  .content {
+    padding: 24px 24px 40px;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .content {
+    padding: 18px 16px 36px;
+  }
+
+  .crumbRoot,
+  .crumb svg {
+    display: none;
+  }
+
+  .dateChip {
+    display: none;
+  }
+
+  .userMeta {
+    display: none;
+  }
+
+  .userChip {
+    padding: 4px;
+  }
+}
+
+.mobileDrawer :global(.ant-drawer-content) {
+  background: #16362d;
+}

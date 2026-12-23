@@ -1,0 +1,455 @@
+.scopeBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+}
+
+.scopeTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: #f4f1e9;
+  border: 1px solid #ebe5d9;
+}
+
+.scopeTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #6c756f;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scopeTab span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(23, 36, 31, 0.07);
+  font-size: 11px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.scopeTab:hover {
+  color: #1f5c47;
+}
+
+.scopeTabActive {
+  background: #1f5c47;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 14px -9px rgba(31, 92, 71, 0.9);
+}
+
+.scopeTabActive:hover {
+  color: #ffffff;
+}
+
+.scopeTabActive span {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.scopeRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scopeLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5f6a64;
+  white-space: nowrap;
+}
+
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #7a817b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.clearButton:hover {
+  background: #f5f1e7;
+  color: #1f5c47;
+}
+
+/* KPI */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpiCard {
+  padding: 20px;
+  min-width: 0;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.kpiCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -26px rgba(23, 36, 31, 0.4);
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpiLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: #727a74;
+}
+
+.kpiIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+
+.iconBrand {
+  background: #e5f0ea;
+  color: #1f5c47;
+}
+
+.iconAccent {
+  background: #fbebe1;
+  color: #c26238;
+}
+
+.iconBlue {
+  background: #e9eef8;
+  color: #4c6fa8;
+}
+
+.iconGold {
+  background: #fbf2dc;
+  color: #a77b1f;
+}
+
+.kpiValue {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: 'Songti SC', 'Noto Serif SC', STSong, serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #17241f;
+}
+
+.kpiValue em {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8b928c;
+}
+
+.kpiFoot {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #8a918b;
+}
+
+/* 图表布局 */
+.chartGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  padding: 24px 26px 24px;
+  min-width: 0;
+}
+
+.panelChip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f5f1e8;
+  border: 1px solid #ece6da;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #747c76;
+  white-space: nowrap;
+}
+
+.insightNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: #faf6ee;
+  border: 1px solid #efe8da;
+  color: #b4772d;
+}
+
+.insightNote svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.insightNote p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #6c756f;
+}
+
+.insightNote strong {
+  color: #2c3b34;
+  font-weight: 600;
+}
+
+/* 部门画像表格 */
+.tablePanel {
+  padding: 24px 26px 20px;
+}
+
+.tableScroll {
+  overflow-x: auto;
+  margin: 0 -6px;
+  padding: 0 6px;
+}
+
+.profileTable {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.profileTable th {
+  padding: 11px 12px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #8b928c;
+  background: #f8f5ee;
+  border-top: 1px solid #eee9de;
+  border-bottom: 1px solid #eee9de;
+  white-space: nowrap;
+}
+
+.profileTable th:first-child {
+  border-left: 1px solid #eee9de;
+  border-radius: 10px 0 0 10px;
+}
+
+.profileTable th:last-child {
+  border-right: 1px solid #eee9de;
+  border-radius: 0 10px 10px 0;
+}
+
+.profileTable td {
+  padding: 13px 12px;
+  font-size: 13px;
+  color: #3a4842;
+  border-bottom: 1px solid #f0ece2;
+  white-space: nowrap;
+}
+
+.profileTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.profileTable tbody tr:hover td {
+  background: #fbf9f4;
+}
+
+.profileTable td strong {
+  font-weight: 700;
+  color: #1e2d27;
+}
+
+.tableUnit {
+  margin-left: 2px;
+  font-size: 11px;
+  color: #929992;
+}
+
+.activeCell {
+  color: #1f6b4a !important;
+  font-weight: 600;
+}
+
+.resignedCell {
+  color: #97837a !important;
+  font-weight: 600;
+}
+
+.rateCell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.rateTrack {
+  width: 76px;
+  height: 6px;
+  border-radius: 999px;
+  background: #eef1ed;
+  overflow: hidden;
+  flex: 0 0 76px;
+}
+
+.rateTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2b7d5c, #77b898);
+}
+
+/* 骨架屏 */
+.skeletonKpi {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 20px;
+}
+
+.skeletonPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 26px;
+}
+
+.skeletonLineShort,
+.skeletonBig,
+.skeletonLine,
+.skeletonBlock {
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #efebe2 25%, #f8f5ee 37%, #efebe2 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.skeletonLineShort {
+  width: 36%;
+  height: 11px;
+}
+
+.skeletonBig {
+  width: 50%;
+  height: 30px;
+}
+
+.skeletonLine {
+  width: 78%;
+  height: 10px;
+}
+
+.skeletonBlock {
+  width: 100%;
+  height: 220px;
+  border-radius: 16px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (max-width: 1240px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chartGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .scopeBar {
+    padding: 14px;
+  }
+
+  .scopeTabs {
+    width: 100%;
+  }
+
+  .scopeTab {
+    flex: 1;
+    justify-content: center;
+    padding: 0 8px;
+  }
+
+  .scopeRight {
+    width: 100%;
+  }
+
+  .scopeRight :global(.ant-select) {
+    flex: 1;
+    width: auto !important;
+  }
+
+  .panel,
+  .tablePanel {
+    padding: 20px 18px;
+  }
+
+  .kpiCard {
+    padding: 16px;
+  }
+
+  .kpiValue {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 460px) {
+  .kpiGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

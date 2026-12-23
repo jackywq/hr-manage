@@ -1,0 +1,101 @@
+# ==============================
+# OS / 系统文件
+# ==============================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ==============================
+# IDE / 编辑器
+# ==============================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# ==============================
+# 环境变量与本地配置（禁止提交密钥）
+# ==============================
+.env
+.env.*
+!.env.example
+*.local
+
+# ==============================
+# 日志与临时文件
+# ==============================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+
+# ==============================
+# 前端（frontend / React + Umi）
+# ==============================
+frontend/node_modules/
+frontend/dist/
+frontend/src/.umi/
+frontend/src/.umi-production/
+frontend/.umi/
+frontend/.umi-production/
+frontend/.cache/
+frontend/coverage/
+frontend/.eslintcache
+frontend/.stylelintcache
+
+# 依赖目录与缓存（通用兜底）
+node_modules/
+.cache/
+
+# ==============================
+# 后端（backend / Spring Boot + Gradle）
+# ==============================
+backend/node_modules/
+backend/.gradle/
+backend/build/
+backend/out/
+backend/bin/
+backend/.kotlin/
+# 保留 Gradle Wrapper，保证任何环境都能直接 ./gradlew 构建
+!backend/gradle/wrapper/gradle-wrapper.jar
+
+# 后端运行期持久化数据（首次启动会从 classpath 种子数据自动初始化）
+backend/data/
+
+# Java 编译产物（兜底）
+*.class
+*.jar
+*.war
+*.ear
+!backend/gradle/wrapper/gradle-wrapper.jar
+
+# ==============================
+# 其他
+# ==============================
+*.pid
+*.seed
+*.tgz
+coverage/
