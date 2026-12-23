@@ -14,6 +14,7 @@ import {
 import { BarList, ColumnChart, DonutChart } from '@/components/charts';
 import { DeptBadge, EmployeeAvatar, ErrorState } from '@/components/common';
 import { CHART_COLORS, DEPT_COLORS } from '@/constants';
+import { useAuth } from '@/contexts/auth-context';
 import { useHr } from '@/contexts/hr-context';
 import { fetchEmployees } from '@/services/hr';
 import { getErrorMessage, isAbortError } from '@/services/http';
@@ -33,6 +34,8 @@ import styles from './index.less';
 
 export default function DashboardPage() {
   const navigate = useNavigate();
+  const { can, user } = useAuth();
+  const canCreate = can('employee:create');
   const { overview, overviewLoading, overviewError, reloadOverview } = useHr();
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [listLoading, setListLoading] = useState(true);
@@ -108,7 +111,7 @@ export default function DashboardPage() {
             PEOPLE OPERATIONS · {getTodayLabel()}
           </span>
           <h1 id="dashboard-hero-title" className={styles.heroTitle}>
-            {getGreeting()}，人事伙伴
+            {getGreeting()}，{user?.name || '人事伙伴'}
           </h1>
           <p className={styles.heroDesc}>
             {overview
@@ -116,10 +119,12 @@ export default function DashboardPage() {
               : '正在读取团队最新状态，为今天的人事工作做好准备。'}
           </p>
           <div className={styles.heroActions}>
-            <button type="button" className={styles.heroPrimary} onClick={() => navigate('/employees?action=create')}>
-              <UserPlus size={16} />
-              办理入职
-            </button>
+            {canCreate && (
+              <button type="button" className={styles.heroPrimary} onClick={() => navigate('/employees?action=create')}>
+                <UserPlus size={16} />
+                办理入职
+              </button>
+            )}
             <button type="button" className={styles.heroGhost} onClick={() => navigate('/employees')}>
               查看员工名册
               <ArrowUpRight size={16} />

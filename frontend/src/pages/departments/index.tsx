@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { EmptyState, ErrorState } from '@/components/common';
 import { DEPT_COLORS } from '@/constants';
+import { useAuth } from '@/contexts/auth-context';
 import { useHr } from '@/contexts/hr-context';
 import { fetchEmployees } from '@/services/hr';
 import { getErrorMessage, isAbortError } from '@/services/http';
@@ -38,6 +39,8 @@ interface DeptView {
 export default function DepartmentsPage() {
   const navigate = useNavigate();
   const { message } = App.useApp();
+  const { can } = useAuth();
+  const canManage = can('department:manage');
   const {
     departments,
     departmentDetails,
@@ -183,14 +186,16 @@ export default function DepartmentsPage() {
           >
             刷新数据
           </Button>
-          <Button
-            type="primary"
-            className={pageStyles.primaryButton}
-            icon={<Plus size={16} />}
-            onClick={openModal}
-          >
-            新增部门
-          </Button>
+          {canManage && (
+            <Button
+              type="primary"
+              className={pageStyles.primaryButton}
+              icon={<Plus size={16} />}
+              onClick={openModal}
+            >
+              新增部门
+            </Button>
+          )}
         </div>
       </div>
 
@@ -301,9 +306,11 @@ export default function DepartmentsPage() {
               title="还没有部门"
               description="先创建第一个部门，之后就可以在入职登记时为员工选择所属部门。"
               action={
-                <Button type="primary" icon={<Plus size={15} />} onClick={openModal}>
-                  新增部门
-                </Button>
+                canManage ? (
+                  <Button type="primary" icon={<Plus size={15} />} onClick={openModal}>
+                    新增部门
+                  </Button>
+                ) : undefined
               }
             />
           ) : (
@@ -327,36 +334,37 @@ export default function DepartmentsPage() {
                           DEPT-{String(viewList.findIndex((item) => item.name === dept.name) + 1).padStart(2, '0')}
                         </span>
                       </div>
-                      {blockDelete ? (
-                        <Tooltip title={`该部门下仍有 ${dept.count} 名员工，无法删除`}>
-                          <span
-                            className={styles.deleteDisabledWrap}
-                            tabIndex={0}
-                            aria-label={`无法删除 ${dept.name}，部门下仍有 ${dept.count} 名员工`}
+                      {canManage &&
+                        (blockDelete ? (
+                          <Tooltip title={`该部门下仍有 ${dept.count} 名员工，无法删除`}>
+                            <span
+                              className={styles.deleteDisabledWrap}
+                              tabIndex={0}
+                              aria-label={`无法删除 ${dept.name}，部门下仍有 ${dept.count} 名员工`}
+                            >
+                              <button type="button" className={styles.deleteButton} disabled aria-label={`删除 ${dept.name}`}>
+                                <Trash2 size={15} />
+                              </button>
+                            </span>
+                          </Tooltip>
+                        ) : (
+                          <Popconfirm
+                            title={`删除空部门「${dept.name}」？`}
+                            description="删除后该部门将从组织架构中移除。"
+                            okText="确认删除"
+                            cancelText="取消"
+                            okButtonProps={{ danger: true }}
+                            onConfirm={() => handleDeleteDepartment(dept.name)}
                           >
-                            <button type="button" className={styles.deleteButton} disabled aria-label={`删除 ${dept.name}`}>
+                            <button
+                              type="button"
+                              className={`${styles.deleteButton} ${styles.deleteButtonActive}`}
+                              aria-label={`删除部门 ${dept.name}`}
+                            >
                               <Trash2 size={15} />
                             </button>
-                          </span>
-                        </Tooltip>
-                      ) : (
-                        <Popconfirm
-                          title={`删除空部门「${dept.name}」？`}
-                          description="删除后该部门将从组织架构中移除。"
-                          okText="确认删除"
-                          cancelText="取消"
-                          okButtonProps={{ danger: true }}
-                          onConfirm={() => handleDeleteDepartment(dept.name)}
-                        >
-                          <button
-                            type="button"
-                            className={`${styles.deleteButton} ${styles.deleteButtonActive}`}
-                            aria-label={`删除部门 ${dept.name}`}
-                          >
-                            <Trash2 size={15} />
-                          </button>
-                        </Popconfirm>
-                      )}
+                          </Popconfirm>
+                        ))}
                     </div>
 
                     <div className={styles.deptCountRow}>
@@ -405,7 +413,7 @@ export default function DepartmentsPage() {
                       {dept.count === 0 ? (
                         <span className={styles.emptyTag}>
                           <UserCheck size={13} />
-                          空部门 · 可删除
+                          {canManage ? '空部门 · 可删除' : '空部门'}
                         </span>
                       ) : (
                         <span className={styles.deptStatus}>
@@ -428,13 +436,15 @@ export default function DepartmentsPage() {
                 );
               })}
 
-              <button type="button" className={styles.addCard} onClick={openModal}>
-                <span className={styles.addIcon}>
-                  <Plus size={22} />
-                </span>
-                <strong>新增部门</strong>
-                <span>扩展团队组织架构</span>
-              </button>
+              {canManage && (
+                <button type="button" className={styles.addCard} onClick={openModal}>
+                  <span className={styles.addIcon}>
+                    <Plus size={22} />
+                  </span>
+                  <strong>新增部门</strong>
+                  <span>扩展团队组织架构</span>
+                </button>
+              )}
             </div>
           )}
         </div>

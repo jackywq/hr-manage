@@ -20,6 +20,7 @@ import EmployeeDetailDrawer from '@/components/employee/EmployeeDetailDrawer';
 import EmployeeFormDrawer from '@/components/employee/EmployeeFormDrawer';
 import StatusChangeModal from '@/components/employee/StatusChangeModal';
 import { DEPT_COLORS, EMPLOYEE_PAGE_SIZE_OPTIONS } from '@/constants';
+import { useAuth } from '@/contexts/auth-context';
 import { useDebouncedValue, useHr } from '@/contexts/hr-context';
 import { fetchEmployees } from '@/services/hr';
 import { getErrorMessage, isAbortError } from '@/services/http';
@@ -104,6 +105,11 @@ function isSameFilters(left: Filters, right: Filters): boolean {
 export default function EmployeesPage() {
   const location = useLocation();
   const { message } = App.useApp();
+  const { can } = useAuth();
+  const canCreate = can('employee:create');
+  const canEdit = can('employee:edit');
+  const canStatus = can('employee:status');
+  const canDelete = can('employee:delete');
   const {
     departments,
     refreshCore,
@@ -134,14 +140,14 @@ export default function EmployeesPage() {
     setFilters((prev) => (isSameFilters(prev, next) ? prev : next));
 
     const params = new URLSearchParams(location.search);
-    if (params.get('action') === 'create') {
+    if (params.get('action') === 'create' && canCreate) {
       setEditing(null);
       setFormOpen(true);
       params.delete('action');
       const rest = params.toString();
       history.replace({ pathname: '/employees', search: rest ? `?${rest}` : '' });
     }
-  }, [location.search]);
+  }, [location.search, canCreate]);
 
   const query = useMemo<EmployeeQuery>(
     () => ({
@@ -301,31 +307,37 @@ export default function EmployeesPage() {
             <Eye size={14} />
             查看档案
           </button>
-          <button type="button" className={styles.mobileAction} onClick={() => openEdit(employee)}>
-            <Pencil size={14} />
-            编辑
-          </button>
-          <button
-            type="button"
-            className={`${styles.mobileAction} ${isActive ? styles.mobileActionDanger : ''}`}
-            onClick={() => openStatusChange(employee)}
-          >
-            {isActive ? <UserMinus size={14} /> : <UserCheck size={14} />}
-            {isActive ? '办理离职' : '办理复职'}
-          </button>
-          <Popconfirm
-            title={`删除 ${employee.name} 的档案？`}
-            description="删除后无法恢复，请谨慎操作。"
-            okText="确认删除"
-            cancelText="取消"
-            okButtonProps={{ danger: true }}
-            onConfirm={() => handleDelete(employee)}
-          >
-            <button type="button" className={`${styles.mobileAction} ${styles.mobileActionDanger}`}>
-              <Trash2 size={14} />
-              删除
+          {canEdit && (
+            <button type="button" className={styles.mobileAction} onClick={() => openEdit(employee)}>
+              <Pencil size={14} />
+              编辑
             </button>
-          </Popconfirm>
+          )}
+          {canStatus && (
+            <button
+              type="button"
+              className={`${styles.mobileAction} ${isActive ? styles.mobileActionDanger : ''}`}
+              onClick={() => openStatusChange(employee)}
+            >
+              {isActive ? <UserMinus size={14} /> : <UserCheck size={14} />}
+              {isActive ? '办理离职' : '办理复职'}
+            </button>
+          )}
+          {canDelete && (
+            <Popconfirm
+              title={`删除 ${employee.name} 的档案？`}
+              description="删除后无法恢复，请谨慎操作。"
+              okText="确认删除"
+              cancelText="取消"
+              okButtonProps={{ danger: true }}
+              onConfirm={() => handleDelete(employee)}
+            >
+              <button type="button" className={`${styles.mobileAction} ${styles.mobileActionDanger}`}>
+                <Trash2 size={14} />
+                删除
+              </button>
+            </Popconfirm>
+          )}
         </>
       );
     }
@@ -342,44 +354,50 @@ export default function EmployeesPage() {
             <Eye size={16} />
           </button>
         </Tooltip>
-        <Tooltip title="编辑信息">
-          <button
-            type="button"
-            className={styles.iconButton}
-            aria-label={`编辑 ${employee.name} 的信息`}
-            onClick={() => openEdit(employee)}
-          >
-            <Pencil size={15} />
-          </button>
-        </Tooltip>
-        <Tooltip title={isActive ? '办理离职' : '办理复职'}>
-          <button
-            type="button"
-            className={styles.iconButton}
-            aria-label={`${isActive ? '为' : '为'} ${employee.name} ${isActive ? '办理离职' : '办理复职'}`}
-            onClick={() => openStatusChange(employee)}
-          >
-            {isActive ? <UserMinus size={15} /> : <UserCheck size={15} />}
-          </button>
-        </Tooltip>
-        <Popconfirm
-          title={`删除 ${employee.name} 的档案？`}
-          description="删除后无法恢复，请谨慎操作。"
-          okText="确认删除"
-          cancelText="取消"
-          okButtonProps={{ danger: true }}
-          onConfirm={() => handleDelete(employee)}
-        >
-          <Tooltip title="删除档案">
+        {canEdit && (
+          <Tooltip title="编辑信息">
             <button
               type="button"
-              className={`${styles.iconButton} ${styles.iconButtonDanger}`}
-              aria-label={`删除 ${employee.name} 的档案`}
+              className={styles.iconButton}
+              aria-label={`编辑 ${employee.name} 的信息`}
+              onClick={() => openEdit(employee)}
             >
-              <Trash2 size={15} />
+              <Pencil size={15} />
             </button>
           </Tooltip>
-        </Popconfirm>
+        )}
+        {canStatus && (
+          <Tooltip title={isActive ? '办理离职' : '办理复职'}>
+            <button
+              type="button"
+              className={styles.iconButton}
+              aria-label={`${isActive ? '为' : '为'} ${employee.name} ${isActive ? '办理离职' : '办理复职'}`}
+              onClick={() => openStatusChange(employee)}
+            >
+              {isActive ? <UserMinus size={15} /> : <UserCheck size={15} />}
+            </button>
+          </Tooltip>
+        )}
+        {canDelete && (
+          <Popconfirm
+            title={`删除 ${employee.name} 的档案？`}
+            description="删除后无法恢复，请谨慎操作。"
+            okText="确认删除"
+            cancelText="取消"
+            okButtonProps={{ danger: true }}
+            onConfirm={() => handleDelete(employee)}
+          >
+            <Tooltip title="删除档案">
+              <button
+                type="button"
+                className={`${styles.iconButton} ${styles.iconButtonDanger}`}
+                aria-label={`删除 ${employee.name} 的档案`}
+              >
+                <Trash2 size={15} />
+              </button>
+            </Tooltip>
+          </Popconfirm>
+        )}
       </div>
     );
   };
@@ -403,14 +421,16 @@ export default function EmployeesPage() {
           >
             刷新数据
           </Button>
-          <Button
-            type="primary"
-            className={pageStyles.primaryButton}
-            icon={<Plus size={16} />}
-            onClick={openCreate}
-          >
-            入职登记
-          </Button>
+          {canCreate && (
+            <Button
+              type="primary"
+              className={pageStyles.primaryButton}
+              icon={<Plus size={16} />}
+              onClick={openCreate}
+            >
+              入职登记
+            </Button>
+          )}
         </div>
       </div>
 
@@ -630,16 +650,20 @@ export default function EmployeesPage() {
                 : '从第一位伙伴开始，建立团队的人事档案。'
             }
             action={
-              <div className={styles.emptyActions}>
-                {hasActiveFilters && (
-                  <Button icon={<RotateCcw size={14} />} onClick={resetFilters}>
-                    重置筛选
-                  </Button>
-                )}
-                <Button type="primary" icon={<Plus size={15} />} onClick={openCreate}>
-                  入职登记
-                </Button>
-              </div>
+              hasActiveFilters || canCreate ? (
+                <div className={styles.emptyActions}>
+                  {hasActiveFilters && (
+                    <Button icon={<RotateCcw size={14} />} onClick={resetFilters}>
+                      重置筛选
+                    </Button>
+                  )}
+                  {canCreate && (
+                    <Button type="primary" icon={<Plus size={15} />} onClick={openCreate}>
+                      入职登记
+                    </Button>
+                  )}
+                </div>
+              ) : undefined
             }
           />
         ) : (
@@ -814,6 +838,9 @@ export default function EmployeesPage() {
         onEdit={openEdit}
         onStatusChange={openStatusChange}
         onDelete={handleDelete}
+        canEdit={canEdit}
+        canStatusChange={canStatus}
+        canDelete={canDelete}
       />
 
       <StatusChangeModal

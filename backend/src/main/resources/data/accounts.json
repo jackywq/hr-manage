@@ -1,0 +1,32 @@
+[
+  {
+    "username": "hr_admin",
+    "passwordHash": "dcc0221d487613b810bc321a6ba20cdfe01f8baf74cb61f787d668d8a3e55c18",
+    "name": "人事管理员",
+    "role": "HR_ADMIN",
+    "avatar": "HR",
+    "email": "hr@hemu.example.com",
+    "department": "人力资源部",
+    "position": "HR 负责人"
+  },
+  {
+    "username": "dept_manager",
+    "passwordHash": "866485796cfa8d7c0cf7111640205b83076433547577511d81f8030ae99ecea5",
+    "name": "部门经理",
+    "role": "DEPT_MANAGER",
+    "avatar": "DM",
+    "email": "manager@hemu.example.com",
+    "department": "技术研发部",
+    "position": "研发经理"
+  },
+  {
+    "username": "employee",
+    "passwordHash": "5b2f8e27e2e5b4081c03ce70b288c87bd1263140cbd1bd9ae078123509b7caff",
+    "name": "普通员工",
+    "role": "EMPLOYEE",
+    "avatar": "ST",
+    "email": "staff@hemu.example.com",
+    "department": "技术研发部",
+    "position": "前端工程师"
+  }
+]

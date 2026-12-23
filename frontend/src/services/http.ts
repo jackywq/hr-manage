@@ -1,3 +1,4 @@
+import { AUTH_TOKEN_KEY, AUTH_UNAUTHORIZED_EVENT } from '@/constants';
 import type { ApiEnvelope } from '@/types/hr';
 
 export class ApiError extends Error {
@@ -23,13 +24,35 @@ export function buildQuery(params: Record<string, string | number | undefined | 
   return query ? `?${query}` : '';
 }
 
+function readStoredToken(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage.getItem(AUTH_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** 收到 401 时清理本地令牌并广播事件，由 AuthProvider 统一处理登录态 */
+function handleUnauthorized(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(AUTH_TOKEN_KEY);
+  } catch {
+    // 忽略存储异常
+  }
+  window.dispatchEvent(new Event(AUTH_UNAUTHORIZED_EVENT));
+}
+
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = readStoredToken();
   let response: Response;
   try {
     response = await fetch(path, {
       ...init,
       headers: {
         'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(init?.headers || {}),
       },
     });
@@ -43,6 +66,10 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     payload = (await response.json()) as ApiEnvelope<T>;
   } catch {
     payload = null;
+  }
+
+  if (response.status === 401) {
+    handleUnauthorized();
   }
 
   if (!response.ok || !payload || payload.code !== 0) {

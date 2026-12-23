@@ -13,6 +13,7 @@ import {
 import { BarList, ColumnChart } from '@/components/charts';
 import { DeptBadge, EmptyState, ErrorState } from '@/components/common';
 import { CHART_COLORS } from '@/constants';
+import { useAuth } from '@/contexts/auth-context';
 import { useHr } from '@/contexts/hr-context';
 import { fetchEmployees } from '@/services/hr';
 import { getErrorMessage, isAbortError } from '@/services/http';
@@ -40,6 +41,8 @@ function median(values: number[]): number {
 
 export default function AnalyticsPage() {
   const { message } = App.useApp();
+  const { can } = useAuth();
+  const canExport = can('data:export');
   const { departments } = useHr();
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [loading, setLoading] = useState(true);
@@ -198,15 +201,17 @@ export default function AnalyticsPage() {
           >
             刷新数据
           </Button>
-          <Button
-            type="primary"
-            className={pageStyles.primaryButton}
-            icon={<Download size={15} />}
-            onClick={handleExport}
-            disabled={!filtered.length}
-          >
-            导出当前视图
-          </Button>
+          {canExport && (
+            <Button
+              type="primary"
+              className={pageStyles.primaryButton}
+              icon={<Download size={15} />}
+              onClick={handleExport}
+              disabled={!filtered.length}
+            >
+              导出当前视图
+            </Button>
+          )}
         </div>
       </div>
 

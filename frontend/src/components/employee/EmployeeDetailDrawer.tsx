@@ -25,6 +25,9 @@ interface EmployeeDetailDrawerProps {
   onEdit: (employee: Employee) => void;
   onStatusChange: (employee: Employee) => void;
   onDelete: (employee: Employee) => Promise<void>;
+  canEdit?: boolean;
+  canStatusChange?: boolean;
+  canDelete?: boolean;
 }
 
 export default function EmployeeDetailDrawer({
@@ -34,11 +37,15 @@ export default function EmployeeDetailDrawer({
   onEdit,
   onStatusChange,
   onDelete,
+  canEdit = true,
+  canStatusChange = true,
+  canDelete = true,
 }: EmployeeDetailDrawerProps) {
   if (!employee) return null;
 
   const isActive = employee.status === '在职';
   const tenureEnd = !isActive && employee.leaveDate ? employee.leaveDate : undefined;
+  const hasActions = canEdit || canStatusChange || canDelete;
 
   return (
     <Drawer
@@ -61,30 +68,38 @@ export default function EmployeeDetailDrawer({
             <span className={styles.employeeNo}>工号 EMP-{String(employee.id).padStart(4, '0')}</span>
           </div>
         </div>
-        <div className={styles.profileActions}>
-          <Button type="primary" icon={<Pencil size={14} />} onClick={() => onEdit(employee)}>
-            编辑信息
-          </Button>
-          <Button
-            icon={isActive ? <UserMinus size={14} /> : <RotateCcw size={14} />}
-            onClick={() => onStatusChange(employee)}
-            danger={isActive}
-          >
-            {isActive ? '办理离职' : '办理复职'}
-          </Button>
-          <Popconfirm
-            title={`删除 ${employee.name} 的档案？`}
-            description="删除后无法恢复，请谨慎操作。"
-            okText="确认删除"
-            cancelText="取消"
-            okButtonProps={{ danger: true }}
-            onConfirm={() => onDelete(employee)}
-          >
-            <Button danger type="text" icon={<Trash2 size={14} />} aria-label={`删除 ${employee.name} 的档案`}>
-              删除
-            </Button>
-          </Popconfirm>
-        </div>
+        {hasActions && (
+          <div className={styles.profileActions}>
+            {canEdit && (
+              <Button type="primary" icon={<Pencil size={14} />} onClick={() => onEdit(employee)}>
+                编辑信息
+              </Button>
+            )}
+            {canStatusChange && (
+              <Button
+                icon={isActive ? <UserMinus size={14} /> : <RotateCcw size={14} />}
+                onClick={() => onStatusChange(employee)}
+                danger={isActive}
+              >
+                {isActive ? '办理离职' : '办理复职'}
+              </Button>
+            )}
+            {canDelete && (
+              <Popconfirm
+                title={`删除 ${employee.name} 的档案？`}
+                description="删除后无法恢复，请谨慎操作。"
+                okText="确认删除"
+                cancelText="取消"
+                okButtonProps={{ danger: true }}
+                onConfirm={() => onDelete(employee)}
+              >
+                <Button danger type="text" icon={<Trash2 size={14} />} aria-label={`删除 ${employee.name} 的档案`}>
+                  删除
+                </Button>
+              </Popconfirm>
+            )}
+          </div>
+        )}
       </div>
 
       <section className={styles.detailSection}>

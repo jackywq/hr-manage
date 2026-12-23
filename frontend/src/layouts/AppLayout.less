@@ -339,10 +339,25 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 12px 4px 4px;
+  padding: 4px 10px 4px 4px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(255, 254, 250, 0.82);
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.userChip:hover {
+  border-color: rgba(31, 92, 71, 0.42);
+  background: #fffefa;
+  box-shadow: 0 10px 20px -16px rgba(23, 36, 31, 0.5);
+}
+
+.userCaret {
+  flex: 0 0 auto;
+  color: #8d948e;
 }
 
 .userAvatar {
@@ -375,6 +390,122 @@
   font-size: 10px;
   color: #8d948e;
   margin-top: 2px;
+}
+
+.userPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 252px;
+  color: var(--ink);
+}
+
+.userPanelHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userPanelAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 12px;
+  background: #1f5c47;
+  color: #f8f3e8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.userPanelIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.userPanelIdentity strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.userPanelIdentity span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.userPanelMeta {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.userPanelMeta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.userPanelMeta dt {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--muted-light);
+}
+
+.userPanelMeta dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userPanelDesc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.bootScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bootScreen p {
+  margin: 0;
+}
+
+.bootSpinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid rgba(31, 92, 71, 0.18);
+  border-top-color: var(--brand);
+  animation: bootSpin 0.8s linear infinite;
+}
+
+@keyframes bootSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .content {
@@ -432,6 +563,10 @@
 
   .userChip {
     padding: 4px;
+  }
+
+  .userCaret {
+    display: none;
   }
 }
 

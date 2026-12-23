@@ -6,6 +6,7 @@ export default defineConfig({
   // 关闭 MFSU：避免 Module Federation 缓存与多实例/中文路径导致的 container 报错
   mfsu: false,
   routes: [
+    { path: '/login', component: '@/pages/login', title: '登录' },
     {
       path: '/',
       component: '@/layouts/AppLayout',

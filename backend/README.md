@@ -85,35 +85,62 @@ curl http://localhost:8099/persons
 
 服务默认端口 `8099`，启动后可直接访问前端页面 `http://localhost:8099/`。
 
+### 登录与鉴权
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/auth/login` | 登录，body：`{ "username", "password" }`，返回 `{ "token", "user" }` |
+| POST | `/api/auth/logout` | 退出登录，使当前令牌失效 |
+| GET | `/api/auth/me` | 获取当前登录用户信息 |
+
+- 除 `/api/auth/login` 外，`/api/**` 请求均需携带 `Authorization: Bearer <token>`；未登录或令牌失效返回 `401`，当前角色无权执行返回 `403`。
+- 账号定义在 `src/main/resources/data/accounts.json`，密码以 SHA-256 摘要校验；令牌保存在内存中，默认有效期 720 分钟（`application.properties` 中 `app.auth.token-ttl-minutes`），重启后失效。
+- 演示账号：`hr_admin / hr123456`（人事管理员）、`dept_manager / manager123`（部门经理）、`employee / employee123`（普通员工）。
+
+#### 角色权限矩阵
+
+| 操作 | HR_ADMIN | DEPT_MANAGER | EMPLOYEE |
+| --- | --- | --- | --- |
+| GET 员工 / 部门 / 统计 | ✅ | ✅ | ✅ |
+| POST `/api/employees`（入职登记） | ✅ | ❌ | ❌ |
+| PUT `/api/employees/{id}`（编辑档案） | ✅ | ✅ | ❌ |
+| PATCH `/api/employees/{id}/status`（离职 / 复职） | ✅ | ✅ | ❌ |
+| DELETE `/api/employees/{id}`（删除档案） | ✅ | ❌ | ❌ |
+| POST / DELETE `/api/departments`（部门维护） | ✅ | ❌ | ❌ |
+
 ### 员工管理
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/employees` | 员工列表（支持 `name`、`department`、`status`、`minAge`、`maxAge`、`sortBy`、`sortOrder`、`limit`） |
 | GET | `/api/employees/{id}` | 员工详情 |
-| POST | `/api/employees` | 入职登记（新增员工） |
-| PUT | `/api/employees/{id}` | 编辑员工信息（调岗 / 信息修正） |
-| PATCH | `/api/employees/{id}/status` | 办理离职 / 复职（`{ "status": "离职", "leaveDate": "2025-03-31" }`） |
-| DELETE | `/api/employees/{id}` | 删除员工档案 |
+| POST | `/api/employees` | 入职登记（新增员工，仅 `HR_ADMIN`） |
+| PUT | `/api/employees/{id}` | 编辑员工信息（调岗 / 信息修正，`HR_ADMIN` / `DEPT_MANAGER`） |
+| PATCH | `/api/employees/{id}/status` | 办理离职 / 复职（`{ "status": "离职", "leaveDate": "2025-03-31" }`，`HR_ADMIN` / `DEPT_MANAGER`） |
+| DELETE | `/api/employees/{id}` | 删除员工档案（仅 `HR_ADMIN`） |
 
 ### 部门与统计
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/departments` | 部门列表与人数明细 |
-| POST | `/api/departments` | 新增部门（`{ "name": "法务部" }`） |
-| DELETE | `/api/departments/{name}` | 删除空部门（部门下有员工时拒绝） |
+| POST | `/api/departments` | 新增部门（`{ "name": "法务部" }`，仅 `HR_ADMIN`） |
+| DELETE | `/api/departments/{name}` | 删除空部门（部门下有员工时拒绝；仅 `HR_ADMIN`） |
 | GET | `/api/stats` | 人事总览统计（总人数 / 在职 / 离职 / 部门分布） |
 
 ### 数据持久化
 
 - 首次启动从 `src/main/resources/data/employees.json` 载入种子数据
 - 运行期变更写入 `data/employees.json` 与 `data/departments.json`（已在 `.gitignore` 中忽略，可删除后重新初始化）
+- 演示账号来自 `src/main/resources/data/accounts.json`（随代码入库，不受 `data/` 清理影响）
+- 登录令牌仅存内存，后端重启后需重新登录
 
 ## 主要代码位置
 
 - 启动类：[DemoApplication.java](file:///Users/wangquan/Downloads/java-spring-demo/src/main/java/com/example/demo/DemoApplication.java)
-- 控制器：[PersonController.java](file:///Users/wangquan/Downloads/java-spring-demo/src/main/java/com/example/demo/PersonController.java)
+- 控制器：[PersonController.java](file:///Users/wangquan/Downloads/java-spring-demo/src/main/java/com/example/demo/PersonController.java)、`AuthController` / `EmployeeController` / `DepartmentController`
+- 鉴权：`AuthService`（登录 / 令牌）、`AuthInterceptor`（Bearer 校验与角色权限矩阵）、`WebConfig`（拦截器注册）
+- 账号与角色：`AccountService`、`Account`、`UserProfile`、`Role`
 - 数据模型：[Person.java](file:///Users/wangquan/Downloads/java-spring-demo/src/main/java/com/example/demo/Person.java)
 - 配置文件：[application.properties](file:///Users/wangquan/Downloads/java-spring-demo/src/main/resources/application.properties)
 

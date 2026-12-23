@@ -265,7 +265,10 @@ wait_for_backend() {
       tail -n 30 "$BACKEND_LOG" >&2 || true
       exit 1
     fi
-    if curl -fsS --max-time 2 "http://localhost:$BACKEND_PORT/api/stats" >/dev/null 2>&1; then
+    # 业务接口需要登录鉴权，未登录会返回 401，因此只要拿到 HTTP 状态码即视为后端已就绪
+    local probe_code
+    probe_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 2 "http://localhost:${BACKEND_PORT}/api/stats" 2>/dev/null || true)
+    if [ -n "${probe_code}" ] && [ "${probe_code}" != '000' ]; then
       return 0
     fi
     sleep 1

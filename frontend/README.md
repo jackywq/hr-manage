@@ -6,6 +6,13 @@
 
 ## 功能特性
 
+### 登录与角色权限（`/login`）
+- 独立登录页：左侧品牌介绍、右侧账号密码表单，支持密码显示切换与错误提示；演示账号卡片一键填充
+- 登录态：token 存于 `localStorage`，刷新后自动调用 `/api/auth/me` 恢复；未登录访问业务页面自动跳转 `/login?redirect=...`，登录后回到目标页面
+- 401 处理：接口返回 401 时自动清理登录态并回到登录页
+- 顶栏账号菜单：展示账号 / 角色 / 部门 / 邮箱与权限说明，支持退出登录（后端令牌同步失效）
+- 按角色控制操作入口：人事管理员（HR_ADMIN）全部权限；部门经理（DEPT_MANAGER）可编辑档案、办理离职 / 复职、导出数据；普通员工（EMPLOYEE）只读
+
 ### 工作台（`/dashboard`）
 - 问候 Hero 区与快捷入口（办理入职 / 查看员工名册）
 - 核心指标卡：员工总数、在职员工（含在职率进度条）、本年新入职、平均年龄
@@ -57,22 +64,28 @@ hr-manage
 ├── typings.d.ts                   # Less Modules 等类型声明
 ├── package.json
 └── src
-    ├── app.tsx                    # 运行时配置（dayjs 中文、rootContainer）
+    ├── app.tsx                    # 运行时配置（dayjs 中文、rootContainer 包裹 AuthProvider）
+    ├── theme.ts                   # Ant Design 主题配置（登录页与布局共用）
     ├── global.less                # 全局样式、CSS 变量、AntD 细节覆盖
-    ├── constants.ts               # 部门配色、图表色板、分页选项等常量
+    ├── constants.ts               # 部门配色、图表色板、分页选项、角色权限矩阵、演示账号等常量
     ├── types/hr.ts                # 员工 / 统计 / 部门等类型定义
+    ├── types/auth.ts              # 角色 / 权限 / 当前用户 / 登录参数类型
     ├── services
-    │   ├── http.ts                # fetch 封装、查询串构建、ApiError、错误消息提取
+    │   ├── http.ts                # fetch 封装（自动携带 Bearer token、401 统一处理）、ApiError
+    │   ├── auth.ts                # 登录 / 登出 / 当前用户接口与 token 存取
     │   └── hr.ts                  # 员工 / 统计 / 部门接口封装
-    ├── contexts/hr-context.tsx    # 全局数据上下文（总览、部门、增删改方法、防抖 Hook）
+    ├── contexts
+    │   ├── auth-context.tsx       # 鉴权上下文（登录态、login/logout、can 权限判断）
+    │   └── hr-context.tsx         # 全局数据上下文（总览、部门、增删改方法）
     ├── layouts
-    │   ├── AppLayout.tsx          # 应用外壳：侧边导航、顶栏、移动端抽屉、主题配置
+    │   ├── AppLayout.tsx          # 应用外壳：路由守卫、侧边导航、顶栏、账号菜单、移动端抽屉
     │   └── AppLayout.less
     ├── components
     │   ├── charts/                # DonutChart / BarList / ColumnChart
-    │   ├── common/                # StatusPill / EmployeeAvatar / DeptBadge / EmptyState / ErrorState
+    │   ├── common/                # BrandMark / StatusPill / EmployeeAvatar / DeptBadge / EmptyState / ErrorState
     │   └── employee/              # EmployeeFormDrawer / StatusChangeModal / EmployeeDetailDrawer
     ├── pages
+    │   ├── login/                 # 登录页
     │   ├── dashboard/             # 工作台
     │   ├── employees/             # 员工管理
     │   ├── departments/           # 部门管理
@@ -127,16 +140,23 @@ npm run dev
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
+| POST | `/api/auth/login` | 登录，body：`{ username, password }`，返回 `{ token, user }` |
+| POST | `/api/auth/logout` | 退出登录，使当前令牌失效 |
+| GET | `/api/auth/me` | 获取当前登录用户信息 |
 | GET | `/api/employees` | 员工列表，支持 `name` / `department` / `status` / `minAge` / `maxAge` / `sortBy(id\|name\|age\|hireDate)` / `sortOrder(asc\|desc)` / `limit`，返回 `{ list, total, stats }` |
 | GET | `/api/employees/{id}` | 员工详情 |
-| POST | `/api/employees` | 新增员工（201） |
-| PUT | `/api/employees/{id}` | 更新员工 |
-| PATCH | `/api/employees/{id}/status` | 变更在职状态，body：`{ status, leaveDate }` |
-| DELETE | `/api/employees/{id}` | 删除员工 |
+| POST | `/api/employees` | 新增员工（201，仅 HR_ADMIN） |
+| PUT | `/api/employees/{id}` | 更新员工（HR_ADMIN / DEPT_MANAGER） |
+| PATCH | `/api/employees/{id}/status` | 变更在职状态，body：`{ status, leaveDate }`（HR_ADMIN / DEPT_MANAGER） |
+| DELETE | `/api/employees/{id}` | 删除员工（仅 HR_ADMIN） |
 | GET | `/api/stats` | 全局概览统计 |
 | GET | `/api/departments` | 部门列表与人数明细 |
-| POST | `/api/departments` | 新增部门，body：`{ name }`（201） |
-| DELETE | `/api/departments/{name}` | 删除空部门 |
+| POST | `/api/departments` | 新增部门，body：`{ name }`（201，仅 HR_ADMIN） |
+| DELETE | `/api/departments/{name}` | 删除空部门（仅 HR_ADMIN） |
+
+> 除登录接口外，所有请求均自动携带 `Authorization: Bearer <token>`；未登录 / 令牌失效返回 401，角色无权返回 403。
+
+演示账号：`hr_admin / hr123456`（人事管理员）、`dept_manager / manager123`（部门经理）、`employee / employee123`（普通员工），登录页可点击卡片自动填充。
 
 **员工字段**：`id`、`name`、`department`、`position`、`age`、`email`、`phone`、`hireDate`、`status`（`在职` / `离职`）、`leaveDate`。
 
@@ -164,9 +184,10 @@ npm run dev
 
 ## 交互与响应式
 
-- **桌面端（≥ 1101px）**：固定左侧导航栏 + 顶栏面包屑 / 日期 / 用户信息
+- **桌面端（≥ 1101px）**：固定左侧导航栏 + 顶栏面包屑 / 日期 / 账号菜单（点击展开账号信息与退出登录）
 - **平板与移动端（≤ 1100px）**：隐藏侧栏，改用汉堡按钮 + Ant Design Drawer 导航
 - **员工列表（≤ 960px）**：表格自动切换为移动端卡片列表
+- **权限可见性**：无权限的操作入口（入职登记、编辑、离职 / 复职、删除、部门增删、导出）不渲染；后端仍会拦截越权请求（403）
 - 所有写操作均有加载态、成功提示与后端错误消息透出；列表提供骨架屏、空状态与错误重试
 - 异步请求均使用 `AbortController`，筛选变化时取消过期请求
 - 支持 `prefers-reduced-motion`，遵循无障碍语义（`aria-pressed`、`role="progressbar"`、按钮 `aria-label` 等）
