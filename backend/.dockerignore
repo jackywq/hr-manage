@@ -1,0 +1,10 @@
+build/
+.gradle/
+.idea/
+.vscode/
+data/
+api/
+*.log
+.git/
+.gitignore
+.DS_Store
