@@ -83,7 +83,7 @@ hr-manage/
     ├── README.md            # 后端详细文档（含接口清单）
     ├── overview.md          # 能力概览
     ├── 后端数据设计说明.md    # 数据模型与设计说明
-    ├── public/index.html    # 早期人员总览静态演示页（:8099/ 可直接访问）
+    ├── public/index.html    # 早期人员总览静态演示页（:8099/ 可直接访问，使用同一套演示账号登录）
     ├── api/persons.js       # Vercel Serverless 演示接口
     └── src/main/
         ├── java/com/example/demo/
