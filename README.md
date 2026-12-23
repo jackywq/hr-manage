@@ -55,6 +55,7 @@ hr-manage/
 ├── .editorconfig            # 统一缩进 / 换行 / 字符集
 ├── .gitattributes           # 统一文本换行规则与二进制标记
 ├── .gitignore               # 全栈项目忽略规则
+├── start.sh                 # 一键启动脚本（同时启动前后端，Ctrl+C 同时停止）
 ├── README.md                # 项目总览（本文件）
 ├── frontend/                # 前端（React + Umi）
 │   ├── .umirc.ts            # 路由、dev proxy、mfsu 配置
@@ -101,6 +102,24 @@ hr-manage/
 | npm | ≥ 9 |
 | JDK | 17 |
 | Gradle | 无需单独安装，使用项目自带 `./gradlew` |
+
+### 一键启动（推荐）
+
+在项目根目录执行，脚本会依次检查环境与端口、启动后端并等待就绪、再启动前端，日志实时输出到终端（同时写入 `logs/backend.log`、`logs/frontend.log`），按 `Ctrl+C` 会同时停止前后端：
+
+```bash
+./start.sh
+```
+
+可选参数：
+
+| 命令 | 说明 |
+|---|---|
+| `./start.sh --reset` | 启动前清空 `backend/data/` 运行期数据（恢复种子数据） |
+| `./start.sh --install` | 启动前强制执行 `npm install` |
+| `./start.sh -h` | 查看帮助 |
+
+> 前端缺少 `node_modules` 时会自动执行 `npm install`；端口 `8099` / `8000` 被占用时会提示并中止；等待后端就绪的默认超时为 180 秒（可用 `START_TIMEOUT=300 ./start.sh` 调整）。
 
 ### 1. 启动后端（端口 8099）
 
@@ -166,6 +185,7 @@ server {
 
 | 位置 | 命令 | 说明 |
 |---|---|---|
+| 根目录 | `./start.sh` | 一键启动前后端（Ctrl+C 同时停止） |
 | `frontend/` | `npm run dev` | 启动开发服务器（默认 8000，含 `/api` 代理） |
 | `frontend/` | `npm run build` | 生产构建，输出 `dist/` |
 | `frontend/` | `npm run preview` | 本地预览构建产物 |
@@ -220,32 +240,3 @@ server {
 - 前端所有写操作（入职、编辑、离职 / 复职、删除、部门增删）都会真实写入上述运行期文件。
 
 ---
-
-## Git 仓库说明
-
-`hr-manage/` 根目录已初始化为统一的 Git 仓库（分支 `master`），前端与后端均纳入同一仓库管理：
-
-- 已移除 `backend/.git` 与 `frontend/.git` 两个嵌套仓库，避免子目录被当作 gitlink 而非普通文件追踪；
-- 根目录 `.gitignore` / `.gitattributes` 同时作用于 `frontend/` 与 `backend/`，源码文件已全部 `git add` 暂存，可直接提交：
-
-```bash
-git commit -m "init: 禾木人事管理系统"
-```
-
-后端原有的提交历史仍保留在 GitHub 远程仓库 `jackywq/java-spring-project` 中。
-
----
-
-## 常见问题
-
-**Q：提示「无法连接后端服务，请确认 Spring Boot 服务已在 8099 端口启动」？**
-A：确认后端已启动且 `curl http://localhost:8099/api/stats` 正常；若后端改了端口，同步修改 `frontend/.umirc.ts` 中 `proxy` 的 `target` 并重启前端。
-
-**Q：前端报错 `Module ... does not exist in container`？**
-A：这是 Umi MFSU（Module Federation）缓存问题。项目已通过 `mfsu: false` 规避；如仍出现，删除 `frontend/node_modules/.cache` 与 `frontend/src/.umi` 后重启，并避免同时运行多个 dev 实例。
-
-**Q：TypeScript 提示 `Module '"umi"' has no exported member ...`？**
-A：Umi 类型文件未生成，在 `frontend/` 下执行一次 `npx umi setup`。
-
-**Q：后端首次启动报错找不到数据文件？**
-A：确认 `backend/src/main/resources/data/employees.json` 存在；`backend/data/` 会自动创建，无需手动准备。

@@ -19,6 +19,7 @@
 *.css text eol=lf
 *.html text eol=lf
 gradlew text eol=lf
+*.sh text eol=lf
 
 # Windows 脚本保持 CRLF
 *.bat text eol=crlf
